@@ -1,0 +1,43 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+
+      - name: 安装 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: 下载 MP3 解码库（JLayer）
+        run: |
+          mkdir -p libs
+          curl -fsSL -o libs/jlayer-1.0.1.jar https://repo1.maven.org/maven2/javazoom/jlayer/1.0.1/jlayer-1.0.1.jar
+          ls -l libs
+
+      - name: 安装 Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.2'
+
+      - name: 编译模组
+        run: gradle build --no-daemon --stacktrace
+
+      - name: 列出产物
+        run: ls -lh build/libs
+
+      - name: 上传 jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: radio-station-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
