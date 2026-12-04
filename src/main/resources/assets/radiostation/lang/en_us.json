@@ -1,0 +1,13 @@
+{
+  "radiostation.creative_tab": "Radio Station",
+  "block.radiostation.radio": "Radio",
+  "item.radiostation.radio": "Radio",
+  "item.radiostation.portable_radio": "Portable Radio",
+  "radio.screen.title": "Radio",
+  "radio.station.news": "News Radio",
+  "radio.station.music": "Music Radio",
+  "radio.station.night": "Late Night Radio",
+  "radio.mp3.title": "Local MP3",
+  "radio.mp3.empty": "Put MP3 files in config/radio/mp3",
+  "radio.button.stop": "Stop"
+}
