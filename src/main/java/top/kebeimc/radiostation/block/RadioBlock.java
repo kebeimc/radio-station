@@ -13,7 +13,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 import top.kebeimc.radiostation.block.entity.RadioBlockEntity;
+import top.kebeimc.radiostation.client.HandheldRadioHost;
 import top.kebeimc.radiostation.client.RadioScreen;
+import top.kebeimc.radiostation.registry.ModItems;
 
 public class RadioBlock extends Block implements EntityBlock {
 
@@ -31,9 +33,16 @@ public class RadioBlock extends Block implements EntityBlock {
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) {
+            Minecraft mc = Minecraft.getInstance();
+            // 拿着手持收音机点方块 = 用手持机遥控：播放跟随玩家，切走物品立刻停
+            if (mc.player != null && (mc.player.getMainHandItem().is(ModItems.PORTABLE_RADIO.get())
+                    || mc.player.getOffhandItem().is(ModItems.PORTABLE_RADIO.get()))) {
+                mc.setScreen(new RadioScreen(new HandheldRadioHost(mc.player)));
+                return InteractionResult.SUCCESS;
+            }
             BlockEntity be = level.getBlockEntity(pos);
             if (be instanceof RadioBlockEntity radio) {
-                Minecraft.getInstance().setScreen(new RadioScreen(radio));
+                mc.setScreen(new RadioScreen(radio));
             }
         }
         return InteractionResult.SUCCESS;
