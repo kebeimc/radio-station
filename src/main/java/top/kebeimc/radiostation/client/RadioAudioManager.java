@@ -464,8 +464,8 @@ public final class RadioAudioManager {
             if (mc.player == null || mc.level == null || stationLevel != mc.level) {
                 stopStation();
             } else if (stationPos == null) {
-                if (!holdingRadio(mc.player)) {
-                    stopStation("手上已没有手持收音机");
+                if (!hasRadio(mc.player)) {
+                    stopStation("收音机已不在背包");
                 } else {
                     stationSound.setPos(mc.player.getX(), mc.player.getY() + 1.2D, mc.player.getZ());
                 }
@@ -494,8 +494,8 @@ public final class RadioAudioManager {
         }
         if (boundPos == null) {
             // 手持：跟随玩家，只受主音量影响
-            if (!holdingRadio(mc.player)) {
-                stopMp3("手上已没有手持收音机");
+            if (!hasRadio(mc.player)) {
+                stopMp3("收音机已不在背包");
                 return;
             }
             volume = masterVolume();
@@ -530,9 +530,14 @@ public final class RadioAudioManager {
         stopMp3();
     }
 
-    /** 主手或副手拿着手持收音机。 */
-    private static boolean holdingRadio(net.minecraft.world.entity.player.Player player) {
-        return player.getMainHandItem().is(top.kebeimc.radiostation.registry.ModItems.PORTABLE_RADIO.get())
-                || player.getOffhandItem().is(top.kebeimc.radiostation.registry.ModItems.PORTABLE_RADIO.get());
+    /** 背包里（含快捷栏、副手）是否还带着手持收音机。切物品不算丢掉，只有整包丢了才停。 */
+    private static boolean hasRadio(net.minecraft.world.entity.player.Player player) {
+        net.minecraft.world.entity.player.Inventory inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (inv.getItem(i).is(top.kebeimc.radiostation.registry.ModItems.PORTABLE_RADIO.get())) {
+                return true;
+            }
+        }
+        return false;
     }
 }
