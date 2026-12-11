@@ -472,6 +472,8 @@ public final class RadioAudioManager {
             } else {
                 if (!(mc.level.getBlockState(stationPos).getBlock() instanceof RadioBlock)) {
                     stopStation("收音机方块已不存在");
+                } else if (hasHeadphones(mc.player)) {
+                    stationSound.setPaused(false);
                 } else {
                     double d = mc.player.position().distanceTo(Vec3.atCenterOf(stationPos));
                     if (d >= STOP_DIST) {
@@ -506,6 +508,15 @@ public final class RadioAudioManager {
             stopMp3("收音机方块已不存在");
             return;
         }
+        if (hasHeadphones(mc.player)) {
+            // 戴耳机：声音只走自己这边，不吃距离衰减、也不会被自动暂停
+            if (autoPaused) {
+                autoPaused = false;
+                paused = false;
+            }
+            volume = masterVolume();
+            return;
+        }
         double dist = mc.player.position().distanceTo(Vec3.atCenterOf(boundPos));
         if (dist >= STOP_DIST) {
             stopMp3("离收音机太远");
@@ -528,6 +539,22 @@ public final class RadioAudioManager {
     private static void stopMp3(String reason) {
         RadioStationMod.LOGGER.info("[电台] 停止播放：{}", reason);
         stopMp3();
+    }
+
+    /** 背包里是否有耳机。有耳机时声音只由本客户端播放，旁人听不到，也不受方块距离影响。 */
+    public static boolean headphonesConnected() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.player != null && hasHeadphones(mc.player);
+    }
+
+    private static boolean hasHeadphones(net.minecraft.world.entity.player.Player player) {
+        net.minecraft.world.entity.player.Inventory inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (inv.getItem(i).is(top.kebeimc.radiostation.registry.ModItems.HEADPHONES.get())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** 背包里（含快捷栏、副手）是否还带着手持收音机。切物品不算丢掉，只有整包丢了才停。 */

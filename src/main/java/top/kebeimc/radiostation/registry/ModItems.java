@@ -17,4 +17,7 @@ public class ModItems {
 
     public static final RegistryObject<Item> PORTABLE_RADIO = ITEMS.register("portable_radio",
             () -> new top.kebeimc.radiostation.item.PortableRadioItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> HEADPHONES = ITEMS.register("headphones",
+            () -> new Item(new Item.Properties().stacksTo(1)));
 }

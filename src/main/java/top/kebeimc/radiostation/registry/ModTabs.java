@@ -20,6 +20,7 @@ public class ModTabs {
                     .displayItems((params, output) -> {
                         output.accept(ModItems.RADIO.get());
                         output.accept(ModItems.PORTABLE_RADIO.get());
+                        output.accept(ModItems.HEADPHONES.get());
                     })
                     .build());
 }

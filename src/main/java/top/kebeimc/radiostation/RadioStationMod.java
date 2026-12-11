@@ -30,5 +30,18 @@ public class RadioStationMod {
         ModTabs.TABS.register(modEventBus);
 
         LOGGER.info("[电台] 模组加载完成");
+
+        modEventBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> {
+            e.enqueueWork(() -> {
+                if (ModItems.HEADPHONES.isPresent()) {
+                    LOGGER.info("[电台] 耳机已注册：{}", ModItems.HEADPHONES.getId());
+                } else {
+                    LOGGER.error("[电台] 耳机注册失败");
+                }
+                if (ModItems.PORTABLE_RADIO.isPresent()) {
+                    LOGGER.info("[电台] 手持收音机已注册：{}", ModItems.PORTABLE_RADIO.getId());
+                }
+            });
+        });
     }
 }

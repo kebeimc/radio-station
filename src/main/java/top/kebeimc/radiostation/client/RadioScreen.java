@@ -139,7 +139,11 @@ public class RadioScreen extends Screen {
             drawScrollbar(g);
         }
 
-        // —— 右列：音量 −/+ ——
+        // —— 右列：耳机状态 + 音量 −/+ ——
+        boolean phones = RadioAudioManager.headphonesConnected();
+        g.drawCenteredString(this.font, phones ? "耳机 已连" : "耳机 未连",
+                sideX + sideW / 2, panelY + 22, phones ? 0x66FF66 : 0x888888);
+
         int volPct = Math.round(RadioAudioManager.masterVolume() * 100);
         g.drawCenteredString(this.font, "音量 " + volPct + "%", sideX + sideW / 2, volLabelY, 0xCCCCCC);
 
