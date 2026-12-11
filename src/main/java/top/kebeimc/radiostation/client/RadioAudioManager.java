@@ -8,14 +8,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fml.loading.FMLPaths;
 import top.kebeimc.radiostation.RadioStationMod;
 import top.kebeimc.radiostation.block.RadioBlock;
-import top.kebeimc.radiostation.registry.ModItems;
 
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioSystem;
@@ -122,9 +120,9 @@ public final class RadioAudioManager {
         if (!stations.exists()) {
             try {
                 Files.writeString(stations.toPath(),
-                        "# 网络电台：每行一个\n"
-                                + "# 名称=http://example.com/stream.mp3\n"
-                                + "# 也可以只写 URL，名称自动用序号\n",
+                        "# 网络电台：每行一个 " + "\n"
+                                + "# 名称=http://example.com/stream.mp3" + "\n"
+                                + "# 也可以只写 URL，名称自动用序号" + "\n",
                         StandardCharsets.UTF_8);
             } catch (Exception ignored) {
             }
@@ -282,7 +280,7 @@ public final class RadioAudioManager {
         if (pos != null) {
             sound = new RadioStationSound(event, pos);
         } else {
-            Player player = Minecraft.getInstance().player;
+            net.minecraft.world.entity.player.Player player = Minecraft.getInstance().player;
             sound = player == null ? null
                     : new RadioStationSound(event, player.getX(), player.getY(), player.getZ());
         }
@@ -322,10 +320,13 @@ public final class RadioAudioManager {
         nowPlayingKey = entry.key();
         boundLevel = level;
         boundPos = pos;
+        RadioStationMod.LOGGER.info("[电台] 开始播放：{}（绑定：{}）", entry.title(),
+                pos == null ? "手持" : pos.toShortString());
         paused = false;
         volume = masterVolume();
         running = true;
-        playbackThread = new Thread(() -> decodeLoop(entry), "radio-mp3-playback");
+        final InputStream[] holder = new InputStream[1];
+        playbackThread = new Thread(() -> decodeLoop(entry, holder), "radio-mp3-playback");
         playbackThread.setDaemon(true);
         playbackThread.start();
     }
@@ -342,9 +343,10 @@ public final class RadioAudioManager {
         return new BufferedInputStream(conn.getInputStream(), 128 * 1024);
     }
 
-    private static void decodeLoop(MusicEntry entry) {
+    private static void decodeLoop(MusicEntry entry, InputStream[] holder) {
         Bitstream bitstream = null;
         try (InputStream in = openStream(entry)) {
+            holder[0] = in;
             bitstream = new Bitstream(in);
             Decoder decoder = new Decoder();
             boolean lineOpened = false;
@@ -529,8 +531,8 @@ public final class RadioAudioManager {
     }
 
     /** 主手或副手拿着手持收音机。 */
-    private static boolean holdingRadio(Player player) {
-        return player.getMainHandItem().is(ModItems.PORTABLE_RADIO.get())
-                || player.getOffhandItem().is(ModItems.PORTABLE_RADIO.get());
+    private static boolean holdingRadio(net.minecraft.world.entity.player.Player player) {
+        return player.getMainHandItem().is(top.kebeimc.radiostation.registry.ModItems.PORTABLE_RADIO.get())
+                || player.getOffhandItem().is(top.kebeimc.radiostation.registry.ModItems.PORTABLE_RADIO.get());
     }
 }

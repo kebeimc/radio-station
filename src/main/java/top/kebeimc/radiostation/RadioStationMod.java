@@ -12,6 +12,8 @@ import top.kebeimc.radiostation.registry.ModTabs;
 
 /**
  * 电台（Radio Station）主类。
+ * 为 1.20.1 Forge 加入一台可放置的收音机，支持收听内置电台频道，
+ * 以及播放 config/radio/mp3 目录下的本地 MP3 文件。
  */
 @Mod(RadioStationMod.MODID)
 public class RadioStationMod {

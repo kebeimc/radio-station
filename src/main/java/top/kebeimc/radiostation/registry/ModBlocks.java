@@ -2,13 +2,13 @@ package top.kebeimc.radiostation.registry;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import top.kebeimc.radiostation.block.RadioBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import top.kebeimc.radiostation.RadioStationMod;
-import top.kebeimc.radiostation.block.RadioBlock;
 
 public class ModBlocks {
 

@@ -8,7 +8,7 @@ Minecraft **1.20.1 Forge** 电台模组：可放置的**收音机方块** + **�
 | 版本 | `1.0.0` |
 | 游戏版本 | Minecraft `1.20.1` |
 | 加载器 | Forge `47.4.29` |
-| 许可证 | MIT |
+| 许可证 | GPL-3.0 |
 | 作者 | kebeimc |
 
 ## 功能
@@ -55,7 +55,7 @@ gradle build           # Windows / macOS / Linux 通用
 
 **国内网络提示**：`gradle/wrapper/gradle-wrapper.properties` 已指向华为云 Gradle 镜像；`gradle.properties` 里写了本机 JDK 路径和关闭 toolchain 自动下载，换机器要改成本机路径。
 
-也可以直接用 GitHub Actions：`.github/workflows/build.yml` 已配好（会自动下载 JLayer），推上来跑完在 Artifacts 里下 `radio-station-jar`。
+也可以直接用 GitHub Actions：`.github/workflows/build.yml` 已配好，推上来跑完在 Artifacts 里下 `radio-station-jar`。
 
 ## 源码结构
 
@@ -78,4 +78,6 @@ src/main/java/top/kebeimc/radiostation/
 
 ## 许可证
 
-MIT，见 [LICENSE](LICENSE)。
+GNU General Public License v3.0，见 [LICENSE](LICENSE)。
+
+Copyright (c) 2026 kebeimc。分发、修改须遵循 GPL-3.0：衍生作品也必须以 GPL-3.0 开源并提供源码。

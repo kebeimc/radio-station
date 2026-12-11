@@ -9,7 +9,7 @@ import net.minecraft.util.RandomSource;
 
 /**
  * 内置电台的循环声音实例：位置固定在收音机方块上（MC 自带距离衰减），
- * 可以随时停止，暂停通过把音量压到 0 实现（MC 的已播放声音不支持 seek）。
+ * 我们可以随时停止，暂停则通过把音量压到 0 实现（MC 的已播放声音不支持 seek）。
  */
 public class RadioStationSound extends AbstractSoundInstance {
 

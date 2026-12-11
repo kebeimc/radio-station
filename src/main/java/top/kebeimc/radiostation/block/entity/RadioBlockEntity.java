@@ -4,10 +4,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import top.kebeimc.radiostation.RadioHost;
 import top.kebeimc.radiostation.registry.ModBlockEntities;
 
-public class RadioBlockEntity extends BlockEntity implements RadioHost {
+public class RadioBlockEntity extends BlockEntity implements top.kebeimc.radiostation.RadioHost {
 
     private String station = "";
     private String mp3File = "";
@@ -49,7 +48,7 @@ public class RadioBlockEntity extends BlockEntity implements RadioHost {
     }
 
     @Override
-    public BlockPos anchorPos() {
+    public net.minecraft.core.BlockPos anchorPos() {
         return this.getBlockPos();
     }
 

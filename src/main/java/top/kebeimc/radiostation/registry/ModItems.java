@@ -6,7 +6,6 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import top.kebeimc.radiostation.RadioStationMod;
-import top.kebeimc.radiostation.item.PortableRadioItem;
 
 public class ModItems {
 
@@ -17,5 +16,5 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.RADIO.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> PORTABLE_RADIO = ITEMS.register("portable_radio",
-            () -> new PortableRadioItem(new Item.Properties().stacksTo(1)));
+            () -> new top.kebeimc.radiostation.item.PortableRadioItem(new Item.Properties().stacksTo(1)));
 }
