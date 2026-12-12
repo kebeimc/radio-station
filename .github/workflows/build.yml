@@ -10,7 +10,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: 检出源码
         uses: actions/checkout@v4
@@ -20,6 +20,16 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+
+      - name: 安装 JDK 8 与 25（ForgeGradle 反编译需要）
+        run: |
+          curl -fsSL -o /tmp/jdk8.tgz "https://api.adoptium.net/v3/binary/latest/8/ga/linux/x64/jdk/hotspot/normal/eclipse"
+          curl -fsSL -o /tmp/jdk25.tgz "https://api.adoptium.net/v3/binary/latest/25/ga/linux/x64/jdk/hotspot/normal/eclipse"
+          mkdir -p /opt/jdk8 /opt/jdk25
+          tar -xzf /tmp/jdk8.tgz -C /opt/jdk8 --strip-components=1
+          tar -xzf /tmp/jdk25.tgz -C /opt/jdk25 --strip-components=1
+          /opt/jdk8/bin/java -version
+          /opt/jdk25/bin/java -version
 
       - name: 下载 MP3 解码库（JLayer）
         run: |
@@ -33,7 +43,9 @@ jobs:
           gradle-version: '9.8.2'
 
       - name: 编译模组
-        run: gradle build --no-daemon --stacktrace
+        run: |
+          gradle build --no-daemon --stacktrace \
+            -Dorg.gradle.java.installations.paths="/opt/jdk8,/opt/jdk25,$JAVA_HOME"
 
       - name: 列出产物
         run: ls -lh build/libs
